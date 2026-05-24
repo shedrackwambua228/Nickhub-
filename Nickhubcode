@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="NickHub Distribution — Professional music distribution for independent artists. Keep 100% royalties, global reach, musical soul." />
+  <title>NickHub · Music Distribution for Artists</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #f4fbf6; color: #0a2e1c; line-height: 1.5; scroll-behavior: smooth; position: relative; overflow-x: hidden; }
+    body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(circle at 10% 20%, rgba(60, 186, 84, 0.03) 2%, transparent 2.5%), repeating-linear-gradient(45deg, rgba(40, 167, 69, 0.02) 0px, rgba(40, 167, 69, 0.02) 2px, transparent 2px, transparent 8px), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" opacity="0.08"><path fill="none" stroke="%231b8732" stroke-width="0.8" d="M0,20 Q25,5 50,20 T100,20 T150,20 T200,20" /><path fill="none" stroke="%231b8732" stroke-width="0.5" d="M0,30 Q30,18 60,30 T120,28 T200,30" /><circle cx="30" cy="12" r="1.2" fill="%231b8732"/><circle cx="80" cy="8" r="1.2" fill="%231b8732"/><circle cx="140" cy="14" r="1" fill="%231b8732"/></svg>'); background-repeat: repeat, repeat, repeat; background-size: 60px 60px, auto, 180px 40px; pointer-events: none; z-index: -2; }
+    body::after { content: ""; position: fixed; bottom: 0; right: 0; width: 500px; height: 500px; background: radial-gradient(circle, rgba(34, 197, 94, 0.08), transparent 70%); pointer-events: none; z-index: -1; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+    .site-header { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(2px); border-bottom: 1px solid #d0ebd7; position: sticky; top: 0; z-index: 100; }
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+    .logo-wrapper { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-icon { position: relative; width: 48px; height: 48px; background: linear-gradient(145deg, #0f5c2f, #1a8748); border-radius: 18px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 18px rgba(26, 127, 66, 0.25); transition: transform 0.2s ease; }
+    .logo-icon:hover { transform: scale(1.02); }
+    .logo-icon i { font-size: 26px; color: white; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); }
+    .logo-icon::after { content: "♪"; position: absolute; bottom: -6px; right: -8px; font-size: 16px; background: #f9c74f; color: #0a482a; width: 22px; height: 22px; border-radius: 30px; display: flex; align-items: center; justify-content: center; font-weight: bold; box-shadow: 0 2px 6px rgba(0,0,0,0.1); border: 2px solid white; }
+    .logo-text { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; background: linear-gradient(135deg, #0f5c2f, #2b9e4d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .logo-text span { font-weight: 500; background: none; -webkit-text-fill-color: #1e7a44; color: #1e7a44; font-size: 13px; letter-spacing: 1px; margin-left: 4px; }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a { text-decoration: none; font-weight: 500; color: #1f5437; font-size: 15px; transition: 0.2s; }
+    .nav-links a:hover { color: #0f7b3a; }
+    .menu-toggle { display: none; background: none; border: none; font-size: 28px; color: #1a7f42; cursor: pointer; padding: 8px; transition: 0.2s; z-index: 200; }
+    .menu-toggle:hover { color: #0e6a38; }
+    .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); z-index: 300; visibility: hidden; opacity: 0; transition: visibility 0.3s ease, opacity 0.3s ease; }
+    .sidebar-overlay.active { visibility: visible; opacity: 1; }
+    .sidebar-menu { position: fixed; top: 0; right: -320px; width: min(300px, 85%); height: 100%; background: linear-gradient(165deg, #ffffff, #f4fbf6); box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15); z-index: 301; transition: right 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1); display: flex; flex-direction: column; padding: 32px 24px; border-left: 2px solid #c2e0cd; }
+    .sidebar-menu.open { right: 0; }
+    .sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; padding-bottom: 16px; border-bottom: 1px solid #d0ebd7; }
+    .sidebar-logo { display: flex; align-items: center; gap: 10px; }
+    .sidebar-logo .logo-icon { width: 42px; height: 42px; }
+    .sidebar-logo .logo-icon i { font-size: 22px; }
+    .sidebar-logo .logo-icon::after { width: 18px; height: 18px; font-size: 11px; bottom: -5px; right: -6px; }
+    .sidebar-logo span { font-size: 22px; font-weight: 800; background: linear-gradient(135deg, #0f5c2f, #2b9e4d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .close-sidebar { background: none; border: none; font-size: 28px; color: #1f5437; cursor: pointer; transition: 0.2s; }
+    .close-sidebar:hover { color: #0f7b3a; transform: rotate(90deg); }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 28px; flex: 1; }
+    .sidebar-nav a { text-decoration: none; font-size: 18px; font-weight: 500; color: #1f5437; padding: 10px 0; transition: 0.2s; border-bottom: 1px solid #e0f0e4; }
+    .sidebar-nav a:hover { color: #0f7b3a; padding-left: 8px; border-bottom-color: #2b9e4d; }
+    .sidebar-buttons { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .sidebar-buttons .btn-outline, .sidebar-buttons .btn-primary { text-align: center; width: 100%; }
+    .btn-outline { border: 1.5px solid #bfe6cd; background: transparent; padding: 10px 20px; border-radius: 40px; font-weight: 600; color: #1f6e3f; display: inline-block; text-decoration: none; transition: 0.2s; cursor: pointer; }
+    .btn-outline:hover { border-color: #2b9e4d; background: #eafaf0; }
+    .btn-primary { background: #1a7f42; color: white; padding: 10px 24px; border-radius: 40px; font-weight: 600; transition: all 0.2s; border: none; cursor: pointer; display: inline-block; text-decoration: none; text-align: center; box-shadow: 0 2px 6px rgba(26, 127, 66, 0.2); }
+    .btn-primary:hover { background: #0e6a38; transform: translateY(-1px); box-shadow: 0 8px 18px rgba(30, 130, 70, 0.25); }
+    .btn-secondary { background: white; border: 1px solid #c8e0d1; color: #1d6e3f; padding: 10px 24px; border-radius: 40px; font-weight: 600; text-decoration: none; display: inline-block; cursor: pointer; }
+    .btn-secondary:hover { border-color: #2b9e4d; background: #f1faf4; }
+    .hero { padding: 80px 0 90px; background: transparent; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .hero h1 { font-size: 52px; font-weight: 800; line-height: 1.2; letter-spacing: -1.5px; color: #0c311e; margin-bottom: 20px; }
+    .green-accent { color: #1e8f4a; border-bottom: 3px solid #b6e6c9; }
+    .hero p { font-size: 18px; color: #2c553d; line-height: 1.6; margin-bottom: 32px; }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+    .trust-row { display: flex; gap: 32px; flex-wrap: wrap; border-top: 1px solid #d9efdf; padding-top: 28px; }
+    .trust-item { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: #2b7242; }
+    .music-card { background: #ffffffdd; backdrop-filter: blur(6px); border-radius: 36px; box-shadow: 0 24px 40px -16px rgba(30, 80, 30, 0.18); border: 1px solid #c2e0cd; padding: 28px; transition: 0.2s; }
+    .card-img { background: #eef6e8; border-radius: 28px; overflow: hidden; margin-bottom: 24px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .stat-card { background: #f0faf2; border-radius: 20px; padding: 14px 6px; text-align: center; }
+    .stat-number { font-size: 28px; font-weight: 800; color: #0f6737; }
+    .stat-label { font-size: 12px; font-weight: 500; color: #3c6e4a; }
+    .features { padding: 96px 0; background: rgba(248, 253, 245, 0.7); border-top: 1px solid #d4ecdb; border-bottom: 1px solid #d4ecdb; }
+    .section-header { text-align: center; max-width: 700px; margin: 0 auto 64px; }
+    .section-header h2 { font-size: 40px; font-weight: 700; color: #114e2c; }
+    .section-header p { font-size: 18px; color: #3e6a4c; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
+    .feature-card { background: white; padding: 32px; border-radius: 32px; border: 1px solid #d5f0df; transition: all 0.25s; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02); }
+    .feature-card:hover { transform: translateY(-6px); border-color: #87d9a8; box-shadow: 0 20px 30px -12px rgba(50, 150, 70, 0.12); }
+    .feature-icon { background: #e0f5e8; width: 58px; height: 58px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; font-size: 28px; color: #1f8a4c; }
+    .feature-card h3 { font-size: 22px; font-weight: 700; margin-bottom: 12px; color: #164a2c; }
+    .feature-card p { color: #4b6b55; }
+    .mini-chart { margin-top: 15px; height: 100px; }
+    .mini-chart canvas { max-height: 90px; width: 100%; }
+    .pricing { padding: 96px 0; background: transparent; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+    .price-card { background: white; border-radius: 36px; border: 1px solid #cee8d7; padding: 40px 32px; transition: 0.2s; }
+    .price-card.popular-green { border: 2px solid #1f9b51; background: linear-gradient(145deg, #ffffff, #fafff7); position: relative; }
+    .popular-tag { position: absolute; top: -13px; left: 32px; background: #1d994f; color: white; font-size: 12px; font-weight: 700; padding: 5px 18px; border-radius: 50px; }
+    .price { font-size: 48px; font-weight: 800; margin: 20px 0; color: #0a482a; }
+    .price small { font-size: 16px; font-weight: 400; color: #699e7c; }
+    .price-card ul { list-style: none; margin: 32px 0; }
+    .price-card li { margin: 14px 0; display: flex; gap: 12px; align-items: center; color: #284e38; }
+    .price-card li i.fa-check-circle { color: #268e51; }
+    .cta-musical { background: linear-gradient(115deg, #0e452b, #1c6e41); margin: 0 0 80px; border-radius: 48px; padding: 68px 48px; text-align: center; position: relative; overflow: hidden; }
+    .cta-musical::before { content: "♪ ♫ ♩"; font-size: 150px; position: absolute; bottom: -30px; right: -20px; opacity: 0.08; font-family: monospace; pointer-events: none; }
+    .cta-musical h2 { font-size: 44px; font-weight: 700; color: white; }
+    .cta-musical p { font-size: 18px; margin: 16px auto 28px; max-width: 550px; color: #d9f5e6; }
+    .cta-musical .btn-primary { background: white; color: #1a6e3f; box-shadow: 0 5px 12px rgba(0,0,0,0.1); }
+    footer { background: #0c2b1b; color: #ceecd9; border-top: 1px solid #215f38; padding: 56px 0 36px; }
+    .footer-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; margin-bottom: 48px; }
+    .footer-col h4 { color: #c3efd4; margin-bottom: 20px; font-weight: 600; }
+    .footer-col a { display: block; color: #afdec0; text-decoration: none; margin-bottom: 12px; font-size: 14px; }
+    .footer-col a:hover { color: white; }
+    .copyright { text-align: center; font-size: 13px; color: #86b394; border-top: 1px solid #235e38; padding-top: 32px; }
+    .music-note-bg { position: fixed; bottom: 20px; left: 20px; font-size: 35px; opacity: 0.1; pointer-events: none; z-index: 0; color: #2b9e4d; }
+    .hidden { display: none; }
+    .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 1000; display: flex; align-items: center; justify-content: center; visibility: hidden; opacity: 0; transition: 0.3s; }
+    .modal.active { visibility: visible; opacity: 1; }
+    .modal-content { background: white; border-radius: 48px; padding: 30px; max-width: 450px; width: 90%; }
+    .dashboard-area { padding: 20px 0 80px; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; justify-content: space-around; padding: 10px 0 20px; border-top: 1px solid #d0ebd7; z-index: 99; }
+    .nav-item { text-align: center; flex: 1; color: #64748b; cursor: pointer; font-size: 12px; }
+    .nav-item i { font-size: 22px; display: block; margin-bottom: 4px; }
+    .nav-item.active { color: #1a7f42; }
+    .card { background: white; border-radius: 24px; padding: 20px; margin-bottom: 20px; border: 1px solid #d0ebd7; }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { font-weight: 600; display: block; margin-bottom: 5px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 16px; background: white; }
+    .message { margin-top: 15px; padding: 10px; border-radius: 12px; font-size: 13px; text-align: center; }
+    .success { background: #dcfce7; color: #166534; }
+    .error { background: #fee2e2; color: #991b1b; }
+    .song-item, .collab-item { background: #f8fafc; border-radius: 16px; padding: 12px; margin-bottom: 10px; }
+    .stats-mini { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 20px; }
+    .stat-mini-card { background: #f0faf2; border-radius: 20px; padding: 12px; flex: 1; text-align: center; }
+    .stat-mini-card .number { font-size: 24px; font-weight: 800; color: #1a7f42; }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 40px; }
+      .container { padding: 0 20px; }
+      .cta-musical h2 { font-size: 32px; }
+      .nav-links { display: none; }
+      .menu-toggle { display: block; }
+      .logo-text { font-size: 22px; }
+      .logo-icon { width: 40px; height: 40px; }
+      .logo-icon i { font-size: 20px; }
+      .logo-icon::after { width: 18px; height: 18px; font-size: 12px; bottom: -5px; right: -6px; }
+    }
+  </style>
+</head>
+<body>
+<div class="music-note-bg"><i class="fas fa-music"></i> <i class="fas fa-headphones"></i></div>
+
+<header class="site-header">
+  <div class="container">
+    <div class="navbar">
+      <a href="#" class="logo-wrapper" style="text-decoration: none;">
+        <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+        <div class="logo-text">NICKHUB<span>distribution</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="#">Distribution</a>
+        <a href="#">Pricing</a>
+        <a href="#">For Labels</a>
+        <a href="#">Resources</a>
+        <a href="#" class="btn-outline" id="navSignInBtn">Sign in</a>
+        <a href="#" class="btn-primary" id="navStartFreeBtn">Start free</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="sidebar-menu" id="sidebarMenu">
+  <div class="sidebar-header"><div class="sidebar-logo"><div class="logo-icon"><i class="fas fa-bolt"></i></div><span>NICKHUB</span></div><button class="close-sidebar" id="closeSidebarBtn"><i class="fas fa-times"></i></button></div>
+  <div class="sidebar-nav"><a href="#">Distribution</a><a href="#">Pricing</a><a href="#">For Labels</a><a href="#">Resources</a><a href="#">Support</a></div>
+  <div class="sidebar-buttons"><a href="#" class="btn-outline" id="sidebarSignInBtn">Sign in</a><a href="#" class="btn-primary" id="sidebarStartFreeBtn">Start free</a></div>
+</aside>
+
+<main id="marketingContent">
+  <section class="hero"><div class="container"><div class="hero-grid"><div><h1>Music distribution <span class="green-accent">built for independence</span></h1><p>Release your sound on Spotify, Apple Music, TikTok, Boomplay, Audiomack + 150+ platforms. Keep 100% royalties, transparent analytics, and full creative control.</p><div class="hero-buttons"><button class="btn-primary" id="heroStartBtn"><i class="fas fa-headphones"></i> Start distribution</button><button class="btn-secondary" id="heroDemoBtn"><i class="fas fa-chart-simple"></i> Watch demo</button></div><div class="trust-row"><span class="trust-item"><i class="fas fa-seedling" style="color:#238b4a;"></i> 100% royalties</span><span class="trust-item"><i class="fas fa-chart-line"></i> Real-time analytics</span><span class="trust-item"><i class="fas fa-music"></i> Global stores</span></div></div><div class="music-card"><div class="card-img"><div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; text-align: center; background: rgba(255,255,255,0.9); border-radius: 20px; padding: 20px;"><div><i class="fab fa-spotify" style="font-size: 40px; color: #1DB954;"></i><p style="font-size: 12px; margin-top: 5px;">Spotify</p></div><div><i class="fab fa-apple" style="font-size: 40px; color: #000;"></i><p style="font-size: 12px;">Apple Music</p></div><div><i class="fab fa-tiktok" style="font-size: 40px; color: #000;"></i><p style="font-size: 12px;">TikTok</p></div><div><i class="fab fa-youtube" style="font-size: 40px; color: #FF0000;"></i><p style="font-size: 12px;">YouTube Music</p></div><div><i class="fab fa-amazon" style="font-size: 40px; color: #FF9900;"></i><p style="font-size: 12px;">Amazon Music</p></div><div><i class="fas fa-headphones" style="font-size: 40px; color: #1a7f42;"></i><p style="font-size: 12px;">Boomplay</p></div><div><i class="fas fa-music" style="font-size: 40px; color: #3b5998;"></i><p style="font-size: 12px;">Tidal</p></div><div><i class="fab fa-soundcloud" style="font-size: 40px; color: #ff7700;"></i><p style="font-size: 12px;">SoundCloud</p></div><div><i class="fas fa-globe" style="font-size: 40px; color: #1a7f42;"></i><p style="font-size: 12px;">150+ Stores</p></div></div></div><div class="stat-grid"><div class="stat-card"><div class="stat-number">180+</div><div class="stat-label">Stores & DSPs</div></div><div class="stat-card"><div class="stat-number">18h</div><div class="stat-label">Fast review</div></div><div class="stat-card"><div class="stat-number">100%</div><div class="stat-label">Royalties kept</div></div></div></div></div></div></section>
+  <section class="features">
+    <div class="container">
+      <div class="section-header"><h2><i class="fas fa-tree" style="color:#238b4a;"></i> Powerful features, amplified sound</h2><p>Everything independent artists need to distribute, monetize, and grow.</p></div>
+      <div class="features-grid">
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-globe-americas"></i></div><h3>Global reach</h3><p>Distribute to Spotify, Apple, Tidal, Boomplay, Anghami — worldwide coverage.</p></div>
+        <div class="feature-card" id="analyticsFeatureCard">
+          <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Analytics dashboard</h3>
+          <p>Track streams, playlist performance, and revenue with intuitive insights.</p>
+          <div class="mini-chart"><canvas id="miniAnalyticsChart" width="400" height="100" style="max-width:100%; height:auto;"></canvas></div>
+        </div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-hand-holding-heart"></i></div><h3>100% royalties</h3><p>You keep every cent — no hidden fees, artist-first model.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-users"></i></div><h3>Label accounts</h3><p>Manage multiple artists, split earnings, and grow your roster.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-bolt"></i></div><h3>Lightning delivery</h3><p>Smart metadata review — live on stores in under 24 hours.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-shield-alt"></i></div><h3>Secure payouts</h3><p>Monthly payouts via bank, PayPal, or Wise. Fully encrypted.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="pricing"><div class="container"><div class="section-header"><h2>Simple plans. No surprises.</h2><p>Unlimited releases across all tiers — from emerging artists to labels.</p></div><div class="pricing-grid"><div class="price-card"><h3>Artist</h3><div class="price">$3.49 <small>/month</small></div><ul><li><i class="fas fa-check-circle"></i> Unlimited releases</li><li><i class="fas fa-check-circle"></i> 100% royalties</li><li><i class="fas fa-check-circle"></i> Basic analytics</li><li><i class="fas fa-check-circle"></i> Standard support</li></ul><button class="btn-primary" style="width:100%;" id="priceArtistBtn">Start Artist</button></div><div class="price-card popular-green"><div class="popular-tag">🔥 Most popular</div><h3>Pro Label</h3><div class="price">$7.99 <small>/month</small></div><ul><li><i class="fas fa-check-circle"></i> All Artist features</li><li><i class="fas fa-check-circle"></i> Manage unlimited artists</li><li><i class="fas fa-chart-line"></i> Advanced streaming insights</li><li><i class="fas fa-headset"></i> Priority support</li><li><i class="fas fa-code-branch"></i> Royalty splits</li></ul><button class="btn-primary" style="width:100%; background:#0f6f3a;" id="priceLabelBtn">Get Pro Label</button></div><div class="price-card"><h3>Enterprise</h3><div class="price">Custom</div><ul><li><i class="fas fa-check-circle"></i> White-label dashboard</li><li><i class="fas fa-check-circle"></i> Dedicated account partner</li><li><i class="fas fa-check-circle"></i> API & automation</li><li><i class="fas fa-chart-line"></i> Custom analytics</li></ul><button class="btn-secondary" style="width:100%;" id="priceEnterpriseBtn">Contact sales</button></div></div></div></section>
+  <div class="container"><div class="cta-musical"><h2><i class="fas fa-leaf"></i> Distribute your music worldwide</h2><p>Join thousands of artists who trust NickHub — global distribution, full ownership, and powerful tools.</p><button class="btn-primary" id="ctaBtn">Launch your release →</button><div style="margin-top: 20px; font-size: 13px; opacity: 0.8;">No credit card required · 14-day trial</div></div></div>
+</main>
+
+<div id="dashboardContainer" class="hidden">
+  <div class="container dashboard-area">
+    <div class="flex-between" style="margin-bottom: 20px;">
+      <h2>Welcome, <span id="dashboardUserName">Artist</span>!</h2>
+      <button class="btn-outline" id="logoutBtn">Logout</button>
+    </div>
+    <div id="dashboardContent"></div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" data-page="home"><i class="fas fa-home"></i><span>Home</span></div>
+    <div class="nav-item" data-page="upload"><i class="fas fa-upload"></i><span>Upload</span></div>
+    <div class="nav-item" data-page="releases"><i class="fas fa-music"></i><span>Releases</span></div>
+    <div class="nav-item" data-page="analytics"><i class="fas fa-chart-line"></i><span>Analytics</span></div>
+    <div class="nav-item" data-page="profile"><i class="fas fa-user"></i><span>Profile</span></div>
+  </div>
+</div>
+
+<div id="authModal" class="modal">
+  <div class="modal-content">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;"><h3>NickHub Account</h3><span style="font-size:28px; cursor:pointer;" id="closeModalBtn">&times;</span></div>
+    <div class="tabs" style="display:flex; gap:10px; margin-bottom:20px;">
+      <button class="tab-btn active" id="modalLoginTab">Sign In</button>
+      <button class="tab-btn" id="modalSignupTab">Create Account</button>
+    </div>
+    <div id="modalLoginForm">
+      <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="artist@nickhub.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPassword" placeholder="••••••"></div>
+      <button class="btn-primary" id="doLoginBtn" style="width:100%">Sign In</button>
+    </div>
+    <div id="modalSignupForm" class="hidden">
+      <div class="form-group"><label>Full Name</label><input type="text" id="signupName" placeholder="John Doe"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="signupEmail" placeholder="artist@nickhub.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="signupPassword" placeholder="Min 6 characters"></div>
+      <div class="form-group"><label>Artist Name</label><input type="text" id="signupArtist" placeholder="Your artist name"></div>
+      <button class="btn-primary" id="doSignupBtn" style="width:100%">Create Account</button>
+    </div>
+    <div id="authModalMsg" class="message hidden"></div>
+  </div>
+</div>
+
+<footer><div class="container"><div class="footer-grid"><div class="footer-col"><div class="logo-wrapper" style="justify-content: flex-start; margin-bottom: 12px;"><div class="logo-icon" style="width: 38px; height: 38px;"><i class="fas fa-bolt" style="font-size: 20px;"></i></div><div class="logo-text" style="font-size: 20px;">NICKHUB</div></div><p>Professional music distribution for artists and labels.</p></div><div class="footer-col"><h4>Product</h4><a href="#">Distribution</a><a href="#">Pricing</a><a href="#">Label Suite</a><a href="#">Mobile</a></div><div class="footer-col"><h4>Resources</h4><a href="#">Help center</a><a href="#">Artist blog</a><a href="#">Music guide</a><a href="#">API docs</a></div><div class="footer-col"><h4>Company</h4><a href="#">About NickHub</a><a href="#">Careers</a><a href="#">Press</a><a href="#">Contact</a></div></div><div class="copyright"><span>© 2025 NickHub Distribution — All rights reserved.</span><span style="margin-left: 16px;"><i class="fab fa-spotify"></i> <i class="fab fa-apple"></i> <i class="fab fa-tiktok"></i></span></div></div></footer>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+  import { getFirestore, collection, doc, setDoc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, query, where, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC6A9hwfbyOAzOs2C65blUh-e7AaNBSII4",
+    authDomain: "nickhub-new.firebaseapp.com",
+    projectId: "nickhub-new",
+    storageBucket: "nickhub-new.firebasestorage.app",
+    messagingSenderId: "323865496889",
+    appId: "1:323865496889:web:43ded6563486919bf8ace8"
+  };
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const miniCtx = document.getElementById('miniAnalyticsChart')?.getContext('2d');
+  if (miniCtx) {
+    new Chart(miniCtx, {
+      type: 'line',
+      data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        datasets: [{
+          label: 'Demo Streams',
+          data: [120, 190, 300, 250, 420, 450, 600],
+          borderColor: '#1a7f42',
+          backgroundColor: 'rgba(26, 127, 66, 0.1)',
+          tension: 0.3,
+          fill: true,
+          pointBackgroundColor: '#1a7f42',
+          pointBorderColor: '#fff',
+          pointRadius: 3
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: { legend: { display: false }, tooltip: { enabled: true } },
+        scales: { x: { ticks: { font: { size: 9 } }, grid: { display: false } }, y: { ticks: { font: { size: 9 } }, grid: { color: '#e2e8f0' } } }
+      }
+    });
+  }
+
+  const marketing = document.getElementById('marketingContent');
+  const dashboardContainer = document.getElementById('dashboardContainer');
+  const authModal = document.getElementById('authModal');
+  const modalLoginForm = document.getElementById('modalLoginForm');
+  const modalSignupForm = document.getElementById('modalSignupForm');
+  const modalLoginTab = document.getElementById('modalLoginTab');
+  const modalSignupTab = document.getElementById('modalSignupTab');
+
+  let currentUser = null;
+  let charts = {};
+
+  function showModalMsg(msg, type) {
+    const div = document.getElementById('authModalMsg');
+    div.textContent = msg;
+    div.className = `message ${type}`;
+    div.classList.remove('hidden');
+    setTimeout(() => div.classList.add('hidden'), 4000);
+  }
+  function openModal() { authModal.classList.add('active'); }
+  function closeModal() { authModal.classList.remove('active'); }
+
+  modalLoginTab.onclick = () => {
+    modalLoginForm.classList.remove('hidden');
+    modalSignupForm.classList.add('hidden');
+    modalLoginTab.classList.add('active');
+    modalSignupTab.classList.remove('active');
+  };
+  modalSignupTab.onclick = () => {
+    modalLoginForm.classList.add('hidden');
+    modalSignupForm.classList.remove('hidden');
+    modalLoginTab.classList.remove('active');
+    modalSignupTab.classList.add('active');
+  };
+
+  document.getElementById('doSignupBtn').onclick = async () => {
+    const fullName = document.getElementById('signupName').value;
+    const email = document.getElementById('signupEmail').value;
+    const password = document.getElementById('signupPassword').value;
+    const artistName = document.getElementById('signupArtist').value;
+    if (!fullName || !email || password.length<6) { showModalMsg('All fields required, password min 6', 'error'); return; }
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(cred.user, { displayName: artistName || fullName });
+      await setDoc(doc(db, 'users', cred.user.uid), { name: artistName || fullName, email, type: 'artist', bio: '', social: {}, createdAt: new Date() });
+      showModalMsg('Account created!', 'success');
+      setTimeout(() => closeModal(), 1000);
+    } catch(e) { showModalMsg(e.message, 'error'); }
+  };
+  document.getElementById('doLoginBtn').onclick = async () => {
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      closeModal();
+    } catch(e) { showModalMsg('Invalid email/password', 'error'); }
+  };
+  document.getElementById('logoutBtn').onclick = async () => { await signOut(auth); };
+
+  const btns = ['navSignInBtn','navStartFreeBtn','sidebarSignInBtn','sidebarStartFreeBtn','heroStartBtn','heroDemoBtn','priceArtistBtn','priceLabelBtn','priceEnterpriseBtn','ctaBtn'];
+  btns.forEach(id => { const el = document.getElementById(id); if(el) el.onclick = (e) => { e.preventDefault(); openModal(); }; });
+
+  let userProfile = {};
+  async function loadUserProfile() { if(currentUser) { const snap = await getDoc(doc(db, 'users', currentUser.uid)); if(snap.exists()) userProfile = snap.data(); else userProfile = { name: currentUser.displayName, email: currentUser.email }; } }
+
+  function showDashboard() {
+    marketing.classList.add('hidden');
+    dashboardContainer.classList.remove('hidden');
+    document.getElementById('dashboardUserName').innerText = userProfile.name || currentUser.displayName;
+    renderPage('home');
+  }
+  function showMarketing() {
+    marketing.classList.remove('hidden');
+    dashboardContainer.classList.add('hidden');
+  }
+
+  async function renderPage(page) {
+    const container = document.getElementById('dashboardContent');
+    if(page === 'home') await renderHome(container);
+    else if(page === 'upload') renderUpload(container);
+    else if(page === 'releases') await renderReleases(container);
+    else if(page === 'analytics') await renderAnalytics(container);
+    else if(page === 'profile') renderProfile(container);
+    document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+    document.querySelector(`.nav-item[data-page="${page}"]`).classList.add('active');
+  }
+
+  async function renderHome(container) {
+    const songsSnap = await getDocs(query(collection(db, 'songs'), where('userId', '==', currentUser.uid)));
+    const totalStreams = songsSnap.docs.reduce((a,d)=> a + (d.data().streams||0),0);
+    const totalRevenue = songsSnap.docs.reduce((a,d)=> a + parseFloat(d.data().revenue||0),0);
+    container.innerHTML = `
+      <div class="card"><h3>Dashboard</h3><div class="flex-between"><span>Total Streams</span><strong>${totalStreams.toLocaleString()}</strong></div><div class="flex-between"><span>Revenue</span><strong>$${totalRevenue.toFixed(2)}</strong></div><div class="flex-between"><span>Songs</span><strong>${songsSnap.size}</strong></div></div>
+      <div class="card"><h3>Quick Actions</h3><button class="btn-primary" id="quickUpload">+ Upload Track</button><button class="btn-secondary" id="quickPitch">📢 Pitch to Playlist</button></div>
+      <div class="card"><h3>Withdraw Funds</h3><p>Available: $${totalRevenue.toFixed(2)} (min $50)</p><input type="number" id="withdrawAmount" placeholder="Amount"><select id="withdrawMethod"><option>PayPal</option><option>Bank Transfer</option></select><button class="btn-primary" id="requestWithdraw">Request</button></div>
+    `;
+    document.getElementById('quickUpload')?.addEventListener('click',()=>renderPage('upload'));
+    document.getElementById('quickPitch')?.addEventListener('click',()=>renderPage('analytics'));
+    document.getElementById('requestWithdraw')?.addEventListener('click', async()=>{
+      const amt = parseFloat(document.getElementById('withdrawAmount').value);
+      if(amt<50) return alert('Minimum $50');
+      await addDoc(collection(db,'withdrawals'),{userId:currentUser.uid, amount:amt, method:document.getElementById('withdrawMethod').value, status:'pending', createdAt:new Date()});
+      alert('Withdrawal requested');
+    });
+  }
+
+  function renderUpload(container) {
+    const platforms = ['Spotify','Apple Music','TikTok','YouTube Music','Boomplay','Audiomack'];
+    container.innerHTML = `<div class="card"><h3>Upload New Track</h3>
+      <div class="form-group"><label>Title</label><input id="songTitle"></div>
+      <div class="form-group"><label>Artist</label><input id="songArtist" value="${escapeHtml(userProfile.name)}"></div>
+      <div class="form-group"><label>Genre</label><select id="songGenre"><option>Pop</option><option>Hip Hop</option><option>Rock</option></select></div>
+      <div class="form-group"><label>Release Date</label><input type="date" id="releaseDate"></div>
+      <div class="form-group"><label>Platforms</label><div id="platformChecks"></div></div>
+      <button class="btn-primary" id="doUploadBtn">Upload</button><div id="uploadMsg" class="message hidden"></div></div>`;
+    const checksDiv = document.getElementById('platformChecks');
+    platforms.forEach(p => { const cb = document.createElement('label'); cb.style.marginRight='10px'; cb.innerHTML=`<input type="checkbox" value="${p}"> ${p}`; checksDiv.appendChild(cb); });
+    document.getElementById('doUploadBtn').onclick = async () => {
+      const title = document.getElementById('songTitle').value.trim();
+      if(!title) return alert('Title required');
+      const artist = document.getElementById('songArtist').value.trim();
+      const genre = document.getElementById('songGenre').value;
+      const releaseDate = document.getElementById('releaseDate').value || new Date().toISOString().slice(0,10);
+      const selected = Array.from(document.querySelectorAll('#platformChecks input:checked')).map(cb=>cb.value);
+      const streams = Math.floor(Math.random()*5000)+100;
+      const revenue = streams * 0.003;
+      await addDoc(collection(db,'songs'),{ userId:currentUser.uid, title, artist, genre, releaseDate, platforms:selected, streams, revenue, createdAt:new Date() });
+      alert('Song uploaded!');
+      renderPage('releases');
+    };
+  }
+
+  async function renderReleases(container) {
+    const q = query(collection(db,'songs'), where('userId','==',currentUser.uid), orderBy('createdAt','desc'));
+    const snap = await getDocs(q);
+    let html = `<div class="card"><h3>Your Releases</h3><div id="songsList">`;
+    snap.forEach(docSnap => { const s=docSnap.data(); html+=`<div class="song-item"><strong>${escapeHtml(s.title)}</strong> - ${s.artist} (${s.streams} streams)<br><small>${s.platforms?.join(', ')}</small><button class="btn-secondary" style="margin-top:5px;" data-id="${docSnap.id}">Delete</button></div>`; });
+    html += `</div></div><div class="card"><h3>Pre-save Campaign</h3><select id="presaveSelect"><option>Select song</option></select><input type="date" id="presaveDate"><button class="btn-primary" id="createPresave">Generate Pre-save Link</button><div id="presaveResult"></div></div>`;
+    container.innerHTML = html;
+    const select = document.getElementById('presaveSelect');
+    snap.forEach(docSnap => { const opt=document.createElement('option'); opt.value=docSnap.id; opt.textContent=docSnap.data().title; select.appendChild(opt); });
+    document.getElementById('createPresave').onclick = async()=>{
+      const songId = select.value; const date = document.getElementById('presaveDate').value;
+      if(!songId) return;
+      const link = `https://nickhub.app/presave/${songId}?ref=${currentUser.uid}`;
+      await setDoc(doc(db,'presaves',songId),{ songId, userId:currentUser.uid, releaseDate:date, link, createdAt:new Date() });
+      document.getElementById('presaveResult').innerHTML = `<p>✅ Pre-save link: ${link}</p>`;
+    };
+    document.querySelectorAll('[data-id]').forEach(btn => btn.addEventListener('click', async(e)=>{ await deleteDoc(doc(db,'songs',btn.getAttribute('data-id'))); renderPage('releases'); }));
+  }
+
+  async function renderAnalytics(container) {
+    const songsSnap = await getDocs(query(collection(db, 'songs'), where('userId', '==', currentUser.uid)));
+    const hasSongs = !songsSnap.empty;
+    let streamsData = [], platformCount = {}, totalStreams = 0;
+    if (hasSongs) {
+      streamsData = songsSnap.docs.map(d => ({ title: d.data().title, streams: d.data().streams || 0 }));
+      totalStreams = streamsData.reduce((a,b) => a + b.streams, 0);
+      songsSnap.docs.forEach(d => { (d.data().platforms || []).forEach(p => { platformCount[p] = (platformCount[p]||0) + 1; }); });
+    }
+    const weekLabels = ['Week 1','Week 2','Week 3','Week 4','Week 5','Week 6'];
+    const weeklyStreams = weekLabels.map(() => Math.floor(Math.random() * (totalStreams/4 + 500)));
+    container.innerHTML = `
+      <div class="card" style="text-align:center; background: linear-gradient(135deg, #1a7f42, #0e6a38); color: white;"><i class="fas fa-chart-line" style="font-size: 48px; margin-bottom: 10px;"></i><h3>Live Analytics Hub</h3><p style="font-size:14px;">Your music performance at a glance</p></div>
+      <div class="stats-mini"><div class="stat-mini-card"><div class="number">${totalStreams.toLocaleString()}</div><div>Total Streams</div></div><div class="stat-mini-card"><div class="number">${songsSnap.size}</div><div>Total Songs</div></div><div class="stat-mini-card"><div class="number">${hasSongs ? (totalStreams/songsSnap.size).toFixed(0) : '0'}</div><div>Avg Streams/Song</div></div></div>
+      ${!hasSongs ? `<div class="card" style="text-align:center"><i class="fas fa-cloud-upload-alt" style="font-size:40px; color:#1a7f42;"></i><p>Upload your first track to see detailed charts!</p></div>` : `<div class="card"><h3>Top Songs by Streams</h3><canvas id="streamChartCanvas" width="400" height="200"></canvas></div><div class="card"><h3>Weekly Streaming Trend</h3><canvas id="trendChartCanvas" width="400" height="200"></canvas></div><div class="card"><h3>Platform Distribution</h3><canvas id="platformDonutCanvas" width="400" height="200"></canvas></div>`}
+      <div class="card"><h3>Playlist Pitching</h3><input id="pitchSong" placeholder="Song ID or Title"><select id="pitchPlaylist"><option>Spotify Editorial</option><option>Rap Caviar</option></select><button class="btn-primary" id="submitPitch">Submit Pitch</button><div id="pitchMsg"></div></div>
+    `;
+    if (hasSongs) {
+      const ctxBar = document.getElementById('streamChartCanvas')?.getContext('2d');
+      if (ctxBar) { if(charts.barChart) charts.barChart.destroy(); charts.barChart = new Chart(ctxBar, { type:'bar', data:{ labels: streamsData.map(s=>s.title).slice(0,5), datasets:[{ label:'Streams', data: streamsData.map(s=>s.streams).slice(0,5), backgroundColor:'#1a7f42' }] } }); }
+      const ctxLine = document.getElementById('trendChartCanvas')?.getContext('2d');
+      if (ctxLine) { if(charts.lineChart) charts.lineChart.destroy(); charts.lineChart = new Chart(ctxLine, { type:'line', data:{ labels: weekLabels, datasets:[{ label:'Projected Streams', data: weeklyStreams, borderColor:'#1a7f42', tension:0.3, fill:false }] } }); }
+      const platformLabels = Object.keys(platformCount);
+      const platformData = Object.values(platformCount);
+      const ctxDonut = document.getElementById('platformDonutCanvas')?.getContext('2d');
+      if (ctxDonut && platformLabels.length) { if(charts.donutChart) charts.donutChart.destroy(); charts.donutChart = new Chart(ctxDonut, { type:'doughnut', data:{ labels: platformLabels, datasets:[{ data: platformData, backgroundColor: ['#1a7f42','#2b9e4d','#3cb371','#5a9e6b','#7eca8c'] }] } }); }
+    }
+    document.getElementById('submitPitch').onclick = async () => { const song = document.getElementById('pitchSong').value; const playlist = document.getElementById('pitchPlaylist').value; await addDoc(collection(db,'pitches'),{ userId:currentUser.uid, song, playlist, status:'pending', createdAt:new Date() }); document.getElementById('pitchMsg').innerHTML = '<span class="success">Pitch submitted!</span>'; };
+  }
+
+  function renderProfile(container) {
+    container.innerHTML = `<div class="card"><h3>Artist Profile</h3>
+      <div class="form-group"><label>Display Name</label><input id="profileName" value="${escapeHtml(userProfile.name)}"></div>
+      <div class="form-group"><label>Bio</label><textarea id="profileBio">${escapeHtml(userProfile.bio || '')}</textarea></div>
+      <div class="form-group"><label>Instagram</label><input id="socialIg" value="${escapeHtml(userProfile.social?.instagram || '')}"></div>
+      <div class="form-group"><label>Twitter</label><input id="socialTw" value="${escapeHtml(userProfile.social?.twitter || '')}"></div>
+      <button class="btn-primary" id="saveProfileBtn">Save Profile</button></div>`;
+    document.getElementById('saveProfileBtn').onclick = async () => {
+      await updateDoc(doc(db,'users',currentUser.uid), { name: document.getElementById('profileName').value, bio: document.getElementById('profileBio').value, social: { instagram: document.getElementById('socialIg').value, twitter: document.getElementById('socialTw').value } });
+      alert('Profile saved');
+    };
+  }
+
+  function escapeHtml(str) { return String(str).replace(/[&<>]/g, function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[m];}); }
+
+  auth.onAuthStateChanged(async (user) => {
+    if(user) {
+      currentUser = user;
+      await loadUserProfile();
+      showDashboard();
+      document.querySelectorAll('.nav-item').forEach(nav => nav.addEventListener('click', (e) => renderPage(nav.getAttribute('data-page'))));
+    } else {
+      currentUser = null;
+      showMarketing();
+      closeModal();
+    }
+  });
+
+  const menuToggle = document.getElementById('menuToggle');
+  const sidebar = document.getElementById('sidebarMenu');
+  const overlay = document.getElementById('sidebarOverlay');
+  const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+  function openSidebar() { sidebar.classList.add('open'); overlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+  function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('active'); document.body.style.overflow = ''; }
+  menuToggle.addEventListener('click', openSidebar);
+  closeSidebarBtn.addEventListener('click', closeSidebar);
+  overlay.addEventListener('click', closeSidebar);
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && sidebar.classList.contains('open')) closeSidebar(); });
+  document.querySelectorAll('.sidebar-nav a, .sidebar-buttons a').forEach(link => link.addEventListener('click', (e) => { if(link.getAttribute('href') === '#') e.preventDefault(); closeSidebar(); }));
+  document.getElementById('closeModalBtn').onclick = closeModal;
+  window.onclick = (e) => { if(e.target === authModal) closeModal(); };
+</script>
+</body>
+</html>
